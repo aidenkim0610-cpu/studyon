@@ -47,6 +47,19 @@
 .auth-mode button{flex:1;border:1px solid var(--line);background:white;border-radius:8px;padding:10px;color:#65718a;font-weight:700}
 .auth-mode button.active{border-color:var(--blue);background:#f1f4ff;color:var(--blue)}
 @media(max-width:760px){.landing-details{margin-top:48px;padding-top:38px}.landing-section-head h2{font-size:28px}.landing-features{grid-template-columns:1fr}.feature{min-height:0}.study-flow{grid-template-columns:1fr;gap:12px;padding:20px}.study-flow i{display:none}.site-header{height:66px;padding:0 16px}.site-brand{font-size:21px}.landing-main{padding:48px 18px}.landing-hero{grid-template-columns:1fr;gap:28px}.landing-copy h1{font-size:38px}.landing-copy p{font-size:14px}.landing-visual{min-height:250px}.landing-features{grid-template-columns:1fr;gap:10px}.header-actions button{padding:9px 12px;font-size:12px}}
+
+/* Readability: comfortable line spacing and natural paragraph wrapping */
+p{line-height:1.85;overflow-wrap:anywhere}
+p,.muted,.notice,.section-desc,.welcome p,.landing-copy p,.feature p,.study-flow p,.coach-message,.feedback,.empty,.side-info p,.wrong-row p,.coach-topic p{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.section-desc,.welcome p{max-width:720px;line-height:1.9}
+.card p{line-height:1.85}
+.notice{line-height:1.9}
+.landing-copy p{line-height:2}
+@media(max-width:680px){
+  p,.muted,.notice,.section-desc,.welcome p,.landing-copy p,.feature p,.study-flow p,.coach-message,.feedback,.empty,.side-info p,.wrong-row p,.coach-topic p{line-height:1.9}
+  .section-desc{margin-bottom:20px}
+}
+
 </style></head>
 <body>
 
