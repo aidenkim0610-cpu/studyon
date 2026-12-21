@@ -211,7 +211,22 @@ html[data-theme="dark"] .auth-mode button.active{background:#343a41;color:#e8eae
 @media(max-width:760px){.theme-options{grid-template-columns:1fr}.recommend-head{align-items:flex-start;flex-direction:column}.recommend-grade-label{width:100%}.recommend-levels{grid-template-columns:1fr}.recommend-level{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.recommend-level h3{margin:0}.recommend-level p,.recommend-level small,.recommend-level .btn{grid-column:1/-1}.recommend-level .btn{margin-top:4px}.analysis-tabs{width:100%}.analysis-tab{flex:1}}
 @media(max-width:680px){.analysis-panel>.grid{grid-template-columns:1fr!important}.content{padding-top:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.setup-backdrop{position:fixed;inset:0;background:rgba(25,30,36,.46);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px;z-index:30}.setup-backdrop[hidden]{display:none}.setup-dialog{width:min(520px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 80px #10182035;animation:setup-in .35s cubic-bezier(.2,.75,.25,1) both}.setup-dialog h2{font-size:23px;letter-spacing:-.7px;margin:12px 0 8px}.setup-dialog p{font-size:13px;color:var(--muted)}@keyframes setup-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}</style></head>
+.setup-backdrop{position:fixed;inset:0;background:rgba(25,30,36,.46);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px;z-index:30}.setup-backdrop[hidden]{display:none}.setup-dialog{width:min(520px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 80px #10182035;animation:setup-in .35s cubic-bezier(.2,.75,.25,1) both}.setup-dialog h2{font-size:23px;letter-spacing:-.7px;margin:12px 0 8px}.setup-dialog p{font-size:13px;color:var(--muted)}@keyframes setup-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+/* Final neutral palette and slower, softer page movement */
+:root{--blue:#65717b;--pale:#eff0f1}
+.primary,.banner button{background:#596671;color:#fff}
+.link,.eyebrow,.side-logo{color:#65717b}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#a1a9b0}
+.page.active{animation:page-enter .48s cubic-bezier(.18,.72,.22,1) both}
+@keyframes page-enter{from{opacity:0;transform:translateY(13px);filter:blur(1px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.page.page-exit{animation:page-out .24s ease both}
+@keyframes page-out{to{opacity:0;transform:translateY(-7px);filter:blur(1px)}}
+.landing-copy .eyebrow,.feature-no,.study-flow span{color:#69747e}
+.feature:hover{border-color:#c9ced2}
+.recommend-level:hover,.theme-option:hover{border-color:#b9c0c6;transform:translateY(-2px)}
+.analysis-tab.active{color:#303943}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .banner button{background:#84919c;color:#171b20}
+</style></head>
 <body>
 
 <section id="landing">
