@@ -251,7 +251,7 @@ html[data-theme="dark"] .primary,html[data-theme="dark"] .banner button{backgrou
 <div class="eyebrow">A PLACE TO STUDY AT YOUR OWN PACE</div>
 <h1>공부한 만큼,<br>내 실력이 보이도록.</h1>
 <p>시험 범위와 학습 자료를 정리하고, 문제를 풀며 이해한 내용을 확인해 보세요.<br>나의 학습 기록과 오답을 한곳에서 관리할 수 있습니다.</p>
-<div class="landing-cta"><button class="btn primary" id="mainSignup" type="button">회원가입</button><button class="btn outline" id="mainLogin" type="button">로그인</button><button class="btn light" id="mainGuest" type="button">로그인 없이 둘러보기</button></div>
+<div class="landing-cta"><button class="btn primary" id="mainSignup" type="button">회원가입</button><button class="btn outline" id="mainLogin" type="button">로그인</button></div>
 </div>
 <div class="landing-visual"><div class="study-preview"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">오늘의 학습</b><span class="tag">MY STUDY</span></div><div class="preview-line short"></div><div class="preview-line"></div><div style="font-size:12px;font-weight:700;margin-top:24px">개념을 확인해 볼까요?</div><div class="preview-choice">A　핵심 개념 정리하기</div><div class="preview-choice">B　문제 풀이로 확인하기</div><div class="preview-choice">C　오답 다시 살펴보기</div></div></div>
 </div>
@@ -318,8 +318,7 @@ const SEEDS={
 function buildExtendedBank(){const out=[],grades=["중1","중2","중3"];Object.keys(SEEDS).forEach(subject=>SEEDS[subject].forEach((seed,ti)=>{for(let n=0;n<20;n++){let q=seed[1],ans=seed[2];if(subject==="수학"){const a=n+2,b=n%5+2;if(ti===0){q="계산하세요: (−"+a+") + "+(a+b)+".";ans=String(b)}else if(ti===1){q="x="+a+"일 때 "+b+"x+3의 값을 구하세요.";ans=String(b*a+3)}else if(ti===2){q=b+"x−"+a+"="+(b*(a+2)-a)+"를 풀어 x를 구하세요.";ans=String(a+2)}else if(ti===4){q="y="+b+"x+3에서 x="+a+"일 때 y를 구하세요.";ans=String(b*a+3)}else if(ti===5){q="밑변 "+(a+2)+"cm, 높이 "+b+"cm인 삼각형의 넓이를 구하세요.";ans=String((a+2)*b/2)+"cm²"}}const written=n%5===0;const options=[ans,"조건과 맞지 않는 설명","핵심 개념을 반대로 설명한 내용","관련이 적은 설명"].sort(()=>Math.random()-.5);out.push({id:"extended-"+subject+"-"+ti+"-"+n,g:grades[(n+ti)%3],subject,t:seed[0],q,type:written?"subjective":"choice",c:written?[]:options,a:written?-1:options.indexOf(ans),answerText:ans,h:"문제의 조건과 핵심 개념을 먼저 정리해 보세요.",e:seed[3],level:n%3===0?"기본":n%3===1?"응용":"심화",examType:written?"서술형":"객관식"});}}));return out;}
 const extendedBank=buildExtendedBank();bank.push(...extendedBank);
 
-window.startStudyonGuest=()=>{try{renderSession(null)}catch(err){console.error("STUDYON 시작 오류:",err);const landing=document.getElementById("landing"),app=document.getElementById("app");if(landing)landing.style.display="none";if(app)app.style.display="block";const status=document.getElementById("startupStatus");if(status)status.textContent="학습 화면을 여는 중 오류가 발생했습니다. 페이지를 새로고침해 주세요.";}};
-function showAuth(mode){authMode=mode;$("landing").style.display="none";$("auth").style.display="grid";$("authTitle").textContent=mode==="signup"?"회원가입":"로그인";$("authDescription").textContent=mode==="signup"?"이메일 주소를 등록하고 인증번호로 가입을 완료하세요.":"이메일과 비밀번호를 입력해 로그인하세요.";$("modeLogin").classList.toggle("active",mode==="login");$("modeSignup").classList.toggle("active",mode==="signup");$("passwordArea").style.display=mode==="login"?"block":"none";$("password").value="";$("password").autocomplete=mode==="login"?"current-password":"new-password";$("otpArea").style.display="none";$("authStatus").textContent="";$("otp").value="";$("send").textContent=mode==="login"?"로그인":"인증번호 받기"}
+function showAuth(mode){authMode=mode==="signup"?"signup":"login";$("landing").style.display="none";$("app").style.display="none";$("auth").style.display="grid";$("authTitle").textContent=authMode==="signup"?"회원가입":"로그인";$("authDescription").textContent=authMode==="signup"?"사용할 이메일 주소를 입력하면 가입 인증번호를 보내드립니다.":"가입한 이메일 주소로 로그인 인증번호를 보내드립니다.";$("modeLogin").classList.toggle("active",authMode==="login");$("modeSignup").classList.toggle("active",authMode==="signup");$("passwordArea").style.display="none";$("otpArea").style.display="none";$("otp").value="";$("send").style.display="block";$("send").disabled=false;$("send").textContent="인증번호 받기";$("authStatus").textContent="";}window.showAuth=showAuth;document.getElementById("mainSignup").addEventListener("click",()=>showAuth("signup"));document.getElementById("mainLogin").addEventListener("click",()=>showAuth("login"));
 
 function today(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function save(){if(!user)return;localStorage.setItem("studyon_"+user.id,JSON.stringify(data))}
@@ -438,7 +437,6 @@ window.showAuth = (mode = "login") => {
   el("send").textContent = "인증번호 받기";
   status("");
 };
-el("mainSignup").onclick = () => window.showAuth("signup");\nel("mainLogin")?.addEventListener("click", () => window.showAuth("login"));\nel("mainGuest")?.addEventListener("click", () => window.startStudyonGuest());
 el("modeLogin")?.addEventListener("click", () => window.showAuth("login"));
 el("modeSignup")?.addEventListener("click", () => window.showAuth("signup"));
 el("backLanding")?.addEventListener("click", () => {
