@@ -251,7 +251,7 @@ html[data-theme="dark"] .primary,html[data-theme="dark"] .banner button{backgrou
 <div class="eyebrow">A PLACE TO STUDY AT YOUR OWN PACE</div>
 <h1>공부한 만큼,<br>내 실력이 보이도록.</h1>
 <p>시험 범위와 학습 자료를 정리하고, 문제를 풀며 이해한 내용을 확인해 보세요.<br>나의 학습 기록과 오답을 한곳에서 관리할 수 있습니다.</p>
-<div class="landing-cta"><button class="btn primary" id="mainSignup" type="button" onclick="window.startStudyonGuest && window.startStudyonGuest()">바로 학습 시작하기</button></div>
+<div class="landing-cta"><button class="btn primary" id="mainSignup" type="button">회원가입</button><button class="btn outline" id="mainLogin" type="button">로그인</button><button class="btn light" id="mainGuest" type="button">로그인 없이 둘러보기</button></div>
 </div>
 <div class="landing-visual"><div class="study-preview"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">오늘의 학습</b><span class="tag">MY STUDY</span></div><div class="preview-line short"></div><div class="preview-line"></div><div style="font-size:12px;font-weight:700;margin-top:24px">개념을 확인해 볼까요?</div><div class="preview-choice">A　핵심 개념 정리하기</div><div class="preview-choice">B　문제 풀이로 확인하기</div><div class="preview-choice">C　오답 다시 살펴보기</div></div></div>
 </div>
@@ -438,7 +438,7 @@ window.showAuth = (mode = "login") => {
   el("send").textContent = "인증번호 받기";
   status("");
 };
-el("mainSignup")?.addEventListener("click", () => window.showAuth("signup"));
+el("mainSignup").onclick = () => window.showAuth("signup");\nel("mainLogin")?.addEventListener("click", () => window.showAuth("login"));\nel("mainGuest")?.addEventListener("click", () => window.startStudyonGuest());
 el("modeLogin")?.addEventListener("click", () => window.showAuth("login"));
 el("modeSignup")?.addEventListener("click", () => window.showAuth("signup"));
 el("backLanding")?.addEventListener("click", () => {
